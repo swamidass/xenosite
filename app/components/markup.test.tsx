@@ -143,6 +143,6 @@ describe("presentational components", () => {
       renderToStaticMarkup(
         <LazyMetaboliteImg smiles="CCO" alt="ethanol" />,
       ),
-    ).toContain("animate-pulse");
+    ).toContain("Loading structure");
   });
 });
