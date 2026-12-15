@@ -17,8 +17,6 @@ import {
   capitalize,
   commonMetaValues,
   SITE_NAME,
-  MOLECULE_OG_IMAGE_WIDTH,
-  MOLECULE_OG_IMAGE_HEIGHT,
   siteUrl,
 } from "~/utils";
 import {
@@ -126,7 +124,6 @@ export const meta: MetaFunction = ({ params, data, location }: MetaArgs) => {
       bondIdx: null,
     })),
   });
-  const imageUrl = `${siteUrl(`/og/${params.model}/${encodeURIComponent(rootQuery)}`)}`;
 
   const modelInfo = resolveModelInfo(queryData?.model || params.model);
 
@@ -151,9 +148,6 @@ export const meta: MetaFunction = ({ params, data, location }: MetaArgs) => {
       title,
       description,
       path,
-      image: imageUrl,
-      imageWidth: MOLECULE_OG_IMAGE_WIDTH,
-      imageHeight: MOLECULE_OG_IMAGE_HEIGHT,
       // Only /{model}/{query} is indexable. Metabolite hops, SOM stubs and
       // query-string variants are a near-infinite, uncacheable URL space that
       // crawlers burn serverless compute on.
@@ -172,7 +166,6 @@ export const meta: MetaFunction = ({ params, data, location }: MetaArgs) => {
         ? rootResolved.name.description
         : description,
       xenositeUrl: siteUrl(path),
-      ogImageUrl: imageUrl,
       citation: modelInfo ? modelInfo.citation : "",
       chebi: rootResolved.name ? rootResolved.name.chebi.toString() : "",
       chebiUrl: rootResolved.name ? rootResolved.name.chebiUrl : "",

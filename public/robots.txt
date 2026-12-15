@@ -1,3 +1,15 @@
+# AI training crawlers: no value to the site, heavy serverless cost.
+User-agent: meta-externalagent
+User-agent: Meta-ExternalFetcher
+User-agent: GPTBot
+User-agent: ClaudeBot
+User-agent: CCBot
+User-agent: Bytespider
+User-agent: Amazonbot
+User-agent: PerplexityBot
+User-agent: Google-Extended
+Disallow: /
+
 User-agent: *
 # Only /{model}/{query} pages are worth crawling. Deeper metabolite-hop URLs
 # and query-string variants are effectively infinite and each one costs a

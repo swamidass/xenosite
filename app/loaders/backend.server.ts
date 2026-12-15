@@ -21,8 +21,6 @@ export type QueryResult = {
   model: string;
 };
 
-console.log("XENOSITE_BACKEND:", XENOSITE_BACKEND);
-
 export type BackendQueryOptions = {
   /**
    * When true, ask the API for SVG depictions.
@@ -71,7 +69,6 @@ export const backend_api = async (
   if (!smiles) return {};
 
   const req = `${XENOSITE_BACKEND}${url}?` + backendQueryParams(smiles, options);
-  console.log("Fetching " + req);
 
   return (await fetch(req, { headers: XENOSITE_HEADERS })).json().catch((_e) => null);
 };
